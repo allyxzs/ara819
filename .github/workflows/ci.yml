@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versões
+        run: |
+          rustc --version
+          cargo --version
+      - name: Testes
+        run: cargo test
+      - name: Compilar release e conferir o gráfico byte a byte
+        run: |
+          cargo build --release
+          chmod +x bin/ara819
+          ./bin/ara819 demo
+          ./bin/ara819 colecao --tema "oceano" --harmonia complementar
+          ./bin/ara819 look --ocasiao festa
+          ./bin/ara819 ficha --peca vestido --tecido linho --preco 68
+          ./bin/ara819 grafico /tmp/grafico-819.svg
+          diff assets/grafico.svg /tmp/grafico-819.svg
