@@ -1,0 +1,18 @@
+[package]
+name = "ara819"
+version = "1.0.0"
+edition = "2021"
+description = "ARA 819 Moda — coleções, looks e direção de estilo, local e privado, sem crates externas"
+license = "MIT"
+
+[lib]
+name = "ara819"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ara819"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+debug = false
